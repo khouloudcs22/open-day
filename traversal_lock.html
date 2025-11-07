@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATH TRAVERSAL REQUIRED - Memory {{ memory_id }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Source+Code+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-red: #ff003c;
+            --neon-purple: #b967ff;
+            --neon-cyan: #00f3ff;
+            --matrix-green: #00ff41;
+            --cyber-black: #0a0a0f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(255, 0, 60, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(185, 103, 255, 0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+            font-family: 'Source Code Pro', monospace;
+            color: var(--matrix-green);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 99%, rgba(255, 0, 60, 0.03) 100%),
+                linear-gradient(0deg, transparent 99%, rgba(255, 0, 60, 0.03) 100%);
+            background-size: 40px 40px;
+            z-index: -2;
+            opacity: 0.4;
+        }
+
+        .lock-container {
+            background: 
+                linear-gradient(135deg, rgba(10, 10, 15, 0.95) 0%, rgba(26, 26, 46, 0.95) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.02"><rect width="100" height="100" fill="none" stroke="%23ff003c" stroke-width="1"/></svg>');
+            border: 3px solid var(--neon-red);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 
+                0 0 60px rgba(255, 0, 60, 0.4),
+                inset 0 0 80px rgba(255, 0, 60, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .lock-container::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, var(--neon-red), var(--neon-purple), var(--neon-cyan));
+            border-radius: 24px;
+            z-index: -1;
+            animation: containerGlow 3s ease-in-out infinite alternate;
+            filter: blur(15px);
+            opacity: 0.6;
+        }
+
+        @keyframes containerGlow {
+            0%, 100% { opacity: 0.4; filter: hue-rotate(0deg) blur(15px); }
+            50% { opacity: 0.7; filter: hue-rotate(180deg) blur(20px); }
+        }
+
+        .lock-icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+            animation: lockPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 0, 60, 0.7);
+        }
+
+        @keyframes lockPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .page-title {
+            color: var(--neon-red);
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .page-subtitle {
+            color: var(--neon-cyan);
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, rgba(255, 0, 60, 0.2), rgba(185, 103, 255, 0.2));
+            border: 2px solid var(--neon-red);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: left;
+            box-shadow: inset 0 0 30px rgba(255, 0, 60, 0.1);
+        }
+
+        .error-message strong {
+            color: var(--neon-red);
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.3);
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, rgba(15, 26, 46, 0.8), rgba(26, 11, 46, 0.8));
+            border: 2px solid var(--neon-purple);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: left;
+            box-shadow: 
+                0 0 30px rgba(185, 103, 255, 0.3),
+                inset 0 0 30px rgba(185, 103, 255, 0.1);
+            position: relative;
+        }
+
+        .hint-box::before {
+            content: '🔍 INVESTIGATION REQUIRED';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .hint-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .hint-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--neon-cyan);
+        }
+
+        .hint-list li::before {
+            content: '⟩';
+            position: absolute;
+            left: 0;
+            color: var(--matrix-green);
+            font-weight: bold;
+            font-size: 1.2em;
+            text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+        }
+
+        .token-form {
+            margin: 35px 0;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--matrix-green);
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+            font-size: 1.2em;
+        }
+
+        .token-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--neon-purple);
+            color: var(--matrix-green);
+            padding: 18px;
+            border-radius: 10px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+        }
+
+        .token-input:focus {
+            outline: none;
+            border-color: var(--matrix-green);
+            box-shadow: 
+                0 0 30px var(--matrix-green),
+                inset 0 0 30px rgba(0, 255, 65, 0.2);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 30px rgba(255, 0, 60, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 40px rgba(255, 0, 60, 0.7),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .navigation-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            background: linear-gradient(135deg, rgba(15, 26, 46, 0.8), rgba(26, 11, 46, 0.8));
+            color: var(--neon-cyan);
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 2px solid var(--neon-cyan);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .nav-link:hover {
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .attempt-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 0, 60, 0.2);
+            padding: 8px 15px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-red);
+            font-size: 0.9em;
+            color: var(--matrix-green);
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+
+    <div class="lock-container">
+        {% if attempts %}
+        <div class="attempt-counter">
+            Attempts: {{ attempts }}
+        </div>
+        {% endif %}
+
+        <div class="lock-icon">🔒</div>
+        
+        <h1 class="page-title">MEMORY ACCESS RESTRICTED</h1>
+        <p class="page-subtitle">Path Traversal Token Required for Memory {{ memory_id }}</p>
+        
+        {% if error %}
+        <div class="error-message">
+            <strong>❌ ACCESS DENIED:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="hint-box">
+            <h3>Traversal Token Investigation</h3>
+            <p>The token for Memory {{ memory_id }} is hidden somewhere in <strong>Memory {{ memory_id - 1 }}</strong>.</p>
+            
+            <ul class="hint-list">
+                <li>View complete page source (Ctrl+U)</li>
+                <li>Inspect CSS files and comments</li>
+                <li>Check JavaScript console and variables</li>
+                <li>Examine image metadata and alt text</li>
+                <li>Look in audio file information</li>
+                <li>Monitor network requests in DevTools</li>
+                <li>Check browser local/session storage</li>
+                <li>Look for base64 encoded data</li>
+            </ul>
+
+            {% if hint %}
+            <div style="margin-top: 15px; padding: 12px; background: rgba(0, 255, 65, 0.1); border-radius: 6px; border-left: 3px solid var(--matrix-green);">
+                <strong>💡 Additional Hint:</strong> {{ hint }}
+            </div>
+            {% endif %}
+        </div>
+
+        <form method="POST" class="token-form">
+            <div class="input-group">
+                <label for="token" class="input-label">Enter Path Traversal Token:</label>
+                <input type="text" id="token" name="token" 
+                       placeholder="e.g., ..%2f..%2fmarceline_secret_0{{ memory_id - 1 }}"
+                       class="token-input" required
+                       autocomplete="off" spellcheck="false">
+            </div>
+            <button type="submit" class="submit-btn">
+                🧪 VALIDATE TRAVERSAL TOKEN
+            </button>
+        </form>
+
+        <div class="navigation-links">
+            <a href="{{ url_for('memory_page', memory_id=memory_id-1) }}" class="nav-link">
+                🔍 Return to Memory {{ memory_id - 1 }}
+            </a>
+            <a href="{{ url_for('marceline_archive') }}" class="nav-link">
+                📚 Archive Overview
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const tokenInput = document.getElementById('token');
+        
+        tokenInput.addEventListener('input', function() {
+            const value = this.value;
+            
+            if (value.includes('%') || value.includes('..') || value.includes('\\') || value.includes('//')) {
+                this.style.borderColor = 'var(--matrix-green)';
+                this.style.background = 'rgba(0, 255, 65, 0.05)';
+                this.style.boxShadow = 'inset 0 0 20px rgba(0, 255, 65, 0.1)';
+            } else {
+                this.style.borderColor = 'var(--neon-purple)';
+                this.style.background = 'rgba(0, 0, 0, 0.7)';
+                this.style.boxShadow = 'inset 0 0 20px rgba(0, 0, 0, 0.5)';
+            }
+        });
+
+        console.log('%c🔒 Path Traversal Challenge - Memory ' + {{ memory_id }}, 'color: #ff003c; font-size: 16px; font-weight: bold;');
+        console.log('%c💡 Token hidden in Memory ' + ({{ memory_id }} - 1), 'color: #00f3ff;');
+        console.log('%c🔍 Search HTML, CSS, JavaScript, and metadata', 'color: #b967ff;');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            tokenInput.focus();
+        });
+    </script>
+</body>
+</html>

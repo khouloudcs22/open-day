@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="cyber-vampire-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAMPIRE QUEEN SECURITY TERMINAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-red: #ff003c;
+            --neon-purple: #b967ff;
+            --neon-cyan: #00f3ff;
+            --matrix-green: #00ff41;
+            --blood-crimson: #dc143c;
+            --cyber-black: #0a0a0f;
+            --cyber-gray: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(255, 0, 60, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(185, 103, 255, 0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--matrix-green);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cyber Grid Background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 99%, rgba(255, 0, 60, 0.03) 100%),
+                linear-gradient(0deg, transparent 99%, rgba(255, 0, 60, 0.03) 100%);
+            background-size: 40px 40px;
+            z-index: -2;
+            opacity: 0.4;
+        }
+
+        /* Animated Scan Lines */
+        .scan-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 65, 0.03) 2px,
+                rgba(0, 255, 65, 0.03) 4px
+            );
+            z-index: -1;
+            animation: scanMove 20s linear infinite;
+        }
+
+        @keyframes scanMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* Main Container */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Cyber Terminal */
+        .cyber-terminal {
+            width: 100%;
+            max-width: 500px;
+            background: 
+                linear-gradient(135deg, rgba(10, 10, 15, 0.95) 0%, rgba(26, 26, 46, 0.95) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.02"><rect width="100" height="100" fill="none" stroke="%23ff003c" stroke-width="1"/></svg>');
+            border: 3px solid var(--neon-red);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 
+                0 0 80px rgba(255, 0, 60, 0.4),
+                inset 0 0 60px rgba(255, 0, 60, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .cyber-terminal::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, 
+                var(--neon-red), 
+                var(--neon-purple), 
+                var(--neon-cyan),
+                var(--neon-red));
+            border-radius: 24px;
+            z-index: -1;
+            animation: terminalGlow 3s ease-in-out infinite alternate;
+            filter: blur(20px);
+            opacity: 0.6;
+        }
+
+        @keyframes terminalGlow {
+            0%, 100% { 
+                opacity: 0.4;
+                filter: hue-rotate(0deg) blur(20px);
+            }
+            50% { 
+                opacity: 0.8;
+                filter: hue-rotate(180deg) blur(25px);
+            }
+        }
+
+        /* Header */
+        .terminal-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .system-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-red), var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .system-subtitle {
+            color: var(--neon-cyan);
+            font-size: 1.1em;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            letter-spacing: 2px;
+        }
+
+        /* Login Form */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--neon-purple);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(185, 103, 255, 0.5);
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+
+        .cyber-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--neon-red);
+            color: var(--matrix-green);
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .cyber-input:focus {
+            outline: none;
+            border-color: var(--matrix-green);
+            box-shadow: 
+                0 0 30px var(--matrix-green),
+                inset 0 0 30px rgba(0, 255, 65, 0.2);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .cyber-input::placeholder {
+            color: rgba(0, 255, 65, 0.4);
+            font-style: italic;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 35px rgba(255, 0, 60, 0.5);
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.6s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 45px rgba(255, 0, 60, 0.7),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Response Area */
+        #responseArea {
+            margin-top: 25px;
+            min-height: 80px;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            font-family: 'Share Tech Mono', monospace;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .response-success {
+            border-color: var(--matrix-green);
+            color: var(--matrix-green);
+            box-shadow: inset 0 0 25px rgba(0, 255, 65, 0.1);
+        }
+
+        .response-error {
+            border-color: var(--neon-red);
+            color: var(--neon-red);
+            box-shadow: inset 0 0 25px rgba(255, 0, 60, 0.1);
+        }
+
+        .response-breach {
+            border-color: var(--neon-purple);
+            color: var(--neon-purple);
+            box-shadow: inset 0 0 25px rgba(185, 103, 255, 0.1);
+            animation: breachAlert 1.5s infinite;
+        }
+
+        @keyframes breachAlert {
+            0%, 100% { 
+                opacity: 1;
+                box-shadow: inset 0 0 25px rgba(185, 103, 255, 0.1),
+                          0 0 30px rgba(185, 103, 255, 0.3);
+            }
+            50% { 
+                opacity: 0.8;
+                box-shadow: inset 0 0 25px rgba(185, 103, 255, 0.2),
+                          0 0 40px rgba(185, 103, 255, 0.5);
+            }
+        }
+
+        /* Hacking Tips */
+        .hacking-tips {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, 
+                rgba(10, 10, 15, 0.8) 0%, 
+                rgba(26, 26, 46, 0.8) 100%);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .tips-title {
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .tips-list {
+            list-style: none;
+            color: var(--matrix-green);
+        }
+
+        .tips-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .tips-list li::before {
+            content: '⟩';
+            position: absolute;
+            left: 0;
+            color: var(--neon-red);
+            font-weight: bold;
+        }
+
+        /* Floating Icons */
+        .floating-icon {
+            position: fixed;
+            font-size: 24px;
+            opacity: 0.1;
+            z-index: -1;
+            animation: floatIcon 15s infinite linear;
+        }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(100vh) rotate(0deg) scale(1); }
+            50% { transform: translateY(50vh) rotate(180deg) scale(1.2); }
+            100% { transform: translateY(-100px) rotate(360deg) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="cyber-grid"></div>
+    <div class="scan-lines"></div>
+
+    <!-- Floating Icons -->
+    <div class="floating-icon" style="left: 10%; animation-delay: 0s;">🧛</div>
+    <div class="floating-icon" style="left: 20%; animation-delay: -3s;">🎸</div>
+    <div class="floating-icon" style="left: 30%; animation-delay: -6s;">🦇</div>
+    <div class="floating-icon" style="left: 40%; animation-delay: -9s;">🔒</div>
+    <div class="floating-icon" style="left: 50%; animation-delay: -12s;">💻</div>
+    <div class="floating-icon" style="left: 60%; animation-delay: -15s;">⚡</div>
+    <div class="floating-icon" style="left: 70%; animation-delay: -18s;">🔍</div>
+    <div class="floating-icon" style="left: 80%; animation-delay: -21s;">🎯</div>
+
+    <div class="login-container">
+        <div class="cyber-terminal">
+            <div class="terminal-header">
+                <h1 class="system-title">VAMPIRE QUEEN SECURITY</h1>
+                <p class="system-subtitle">TERMINAL ACCESS REQUIRED</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <label class="input-label">🧛 USERNAME</label>
+                    <input type="text" id="username" class="cyber-input" 
+                           placeholder="Enter vampire identification..." required
+                           autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">🔒 PASSWORD</label>
+                    <input type="password" id="password" class="cyber-input" 
+                           placeholder="Enter security token..." required
+                           autocomplete="off" spellcheck="false">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    🩸 INITIATE AUTHENTICATION
+                </button>
+            </form>
+
+            <div id="responseArea"></div>
+
+            <div class="hacking-tips">
+                <h3 class="tips-title">🔧 SECURITY TESTING</h3>
+                <ul class="tips-list">
+                    <li>Normal Login: marceline / vampire_queen</li>
+                    <li>SQL Injection: ' OR '1'='1' -- </li>
+                    <li>Advanced: ' UNION SELECT 1,2,3--</li>
+                    <li>Expert: admin' OR '1'='1'--</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class CyberLoginSystem {
+            constructor() {
+                this.loginForm = document.getElementById('loginForm');
+                this.responseArea = document.getElementById('responseArea');
+                this.initializeSystem();
+            }
+
+            initializeSystem() {
+                this.loginForm.addEventListener('submit', (e) => this.handleLogin(e));
+                this.startSystemMessages();
+            }
+
+            async handleLogin(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                this.showResponse('> Authenticating...', 'info');
+                
+                try {
+                    const response = await fetch('/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+                    });
+                    
+                    const data = await response.json();
+                    this.processLoginResponse(data);
+                    
+                } catch (error) {
+                    this.showResponse('> ERROR: Connection failed\n> Check your network connection', 'error');
+                }
+            }
+
+            processLoginResponse(data) {
+                this.responseArea.textContent = `> SYSTEM: ${data.message}`;
+                this.responseArea.className = '';
+                
+                if (data.status === 'success') {
+                    this.responseArea.classList.add('response-success');
+                    this.responseArea.innerHTML += '\n> Access granted to basic services';
+                    setTimeout(() => window.location.href = data.redirect, 1500);
+                    
+                } else if (data.status === 'breach_detected') {
+                    this.responseArea.classList.add('response-breach');
+                    this.responseArea.innerHTML = 
+                        `> SECURITY BREACH DETECTED!\n` +
+                        `> Method: ${data.payload_info.type}\n` +
+                        `> Risk: ${data.payload_info.risk}\n` +
+                        `> Complexity: ${data.payload_info.complexity}\n` +
+                        `> ACHIEVEMENT: ${data.achievement.name}`;
+                    
+                    setTimeout(() => window.location.href = data.redirect, 2500);
+                    
+                } else {
+                    this.responseArea.classList.add('response-error');
+                    if (data.hint) {
+                        this.responseArea.innerHTML += `\n> HINT: ${data.hint}`;
+                    }
+                }
+            }
+
+            showResponse(message, type = 'info') {
+                this.responseArea.textContent = message;
+                this.responseArea.className = `response-${type}`;
+            }
+
+            startSystemMessages() {
+                console.log('%c🧛 VAMPIRE QUEEN SECURITY TERMINAL', 'color: #ff003c; font-size: 24px; font-weight: bold;');
+                console.log('%c🔒 Safe SQL Injection Training Environment', 'color: #00f3ff; font-size: 16px;');
+                console.log('%c💡 Try different payloads for varying complexity levels', 'color: #b967ff; font-size: 14px;');
+                
+                // Periodic hints
+                setInterval(() => {
+                    const hints = [
+                        "💡 SQL Injection bypasses authentication checks",
+                        "🔍 Check response for educational feedback", 
+                        "🎯 Different payloads have different complexity ratings",
+                        "⚡ Normal access shows basic information only",
+                        "🔓 Admin access reveals Marceline's secret archives"
+                    ];
+                    const randomHint = hints[Math.floor(Math.random() * hints.length)];
+                    console.log(`%c${randomHint}`, 'color: #00ff41; font-weight: bold;');
+                }, 20000);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new CyberLoginSystem();
+            
+            // Add input effects
+            const inputs = document.querySelectorAll('.cyber-input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.boxShadow = '0 0 30px var(--matrix-green), inset 0 0 30px rgba(0, 255, 65, 0.2)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.boxShadow = 'inset 0 0 20px rgba(0, 0, 0, 0.5)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

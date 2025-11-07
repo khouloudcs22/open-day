@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAMZA BEN DHALAJ ENCOUNTER - Memory #6</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital@0;1&family=Source+Code+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood-crimson: #dc143c;
+            --vampire-purple: #8a2be2;
+            --night-blue: #0f1a2e;
+            --ancient-gold: #daa520;
+            --ghost-white: #f8f8ff;
+            --hacker-green: #00ff00;
+            --matrix-green: #00ff41;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(0, 255, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a12 0%, #1a0b2e 30%, #0f1a2e 70%);
+            font-family: 'Crimson Text', serif;
+            color: var(--ghost-white);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .memory-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 50px;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" opacity="0.03"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="400" height="400" filter="url(%23noise)"/></svg>'),
+                linear-gradient(135deg, #1a0b2e 0%, #0f1a2e 50%, #1a0b2e 100%);
+            border: 15px solid transparent;
+            border-image: 
+                linear-gradient(45deg, var(--hacker-green), var(--vampire-purple), var(--blood-crimson)) 1;
+            box-shadow: 
+                0 0 60px rgba(0, 255, 0, 0.3),
+                inset 0 0 100px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .memory-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(0, 255, 0, 0.3);
+            position: relative;
+        }
+
+        .memory-title {
+            font-size: 3em;
+            color: var(--hacker-green);
+            text-shadow: 
+                0 0 20px rgba(0, 255, 0, 0.5),
+                0 0 40px rgba(0, 255, 0, 0.3);
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .memory-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            background: rgba(0, 255, 0, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            color: var(--hacker-green);
+            font-style: italic;
+        }
+
+        .memory-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4em;
+            color: rgba(0, 255, 0, 0.2);
+            font-weight: bold;
+            font-family: 'Cinzel', serif;
+        }
+
+        .memory-content {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            text-align: justify;
+        }
+
+        .memory-content p {
+            margin-bottom: 25px;
+            text-indent: 2em;
+        }
+
+        .memory-content p:first-child::first-letter {
+            font-size: 3em;
+            color: var(--hacker-green);
+            float: left;
+            line-height: 0.8;
+            margin-right: 10px;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .hacker-section {
+            background: linear-gradient(135deg, rgba(15, 26, 46, 0.8), rgba(26, 11, 46, 0.8));
+            border: 2px solid var(--hacker-green);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid var(--hacker-green);
+        }
+
+        .hacker-section h3 {
+            color: var(--hacker-green);
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .hamza-image {
+            text-align: center;
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(0, 255, 0, 0.05);
+            border-radius: 15px;
+            border: 2px solid var(--hacker-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hamza-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .hacker-profile {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .profile-image {
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px solid var(--hacker-green);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .profile-image img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border: 1px solid var(--hacker-green);
+        }
+
+        .profile-info {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--vampire-purple);
+        }
+
+        .skill-list {
+            list-style: none;
+            color: #ccc;
+            margin-top: 15px;
+        }
+
+        .skill-list li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: '💻';
+            position: absolute;
+            left: 0;
+            color: var(--hacker-green);
+        }
+
+        .memory-secret {
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(138, 43, 226, 0.1));
+            border: 2px solid var(--blood-crimson);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid var(--blood-crimson);
+        }
+
+        .memory-secret h3 {
+            color: var(--blood-crimson);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .memory-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(0, 255, 0, 0.3);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--hacker-green), var(--vampire-purple));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 5px 25px rgba(0, 255, 0, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(0, 255, 0, 0.6);
+        }
+
+        .nav-btn.secondary {
+            background: linear-gradient(135deg, var(--vampire-purple), var(--ancient-gold));
+        }
+
+        .traversal-success {
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(138, 43, 226, 0.1));
+            border: 2px solid var(--hacker-green);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .traversal-success h3 {
+            color: var(--hacker-green);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .matrix-text {
+            font-family: 'Source Code Pro', monospace;
+            color: var(--matrix-green);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid var(--matrix-green);
+            margin: 15px 0;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="memory-container">
+        {% if traversal_info %}
+        <div class="traversal-success">
+            <h3>✅ PATH TRAVERSAL SUCCESSFUL</h3>
+            <p>Access granted to Memory #6 - Hamza Ben Dhalaj Encounter</p>
+            <p><strong>Next Hint:</strong> {{ traversal_info.next_hint }}</p>
+        </div>
+        {% endif %}
+
+        <div class="memory-header">
+            <div class="memory-number">06</div>
+            <h1 class="memory-title">{{ memory.title }}</h1>
+            <div class="memory-meta">
+                <span class="meta-item">{{ memory.era }}</span>
+                <span class="meta-item">{{ memory.mood }}</span>
+            </div>
+        </div>
+
+        <div class="memory-content">
+            {{ memory.content|safe }}
+        </div>
+
+        <div class="hacker-section">
+            <h3>🔓 THE HACKER WHO BREACHED IMMORTALITY</h3>
+            <p>Hamza Ben Dhalaj represents a new kind of threat - one that understands both ancient magic and modern technology. His methods blend traditional hacking with supernatural insight.</p>
+        </div>
+
+        <div class="hacker-profile">
+            <div class="profile-image">
+                <div style="background: #1a1a1a; padding: 40px; border-radius: 5px; margin-bottom: 15px;">
+                    <div style="color: var(--hacker-green); font-family: 'Source Code Pro', monospace; text-align: center;">
+                        <div style="font-size: 3em;">👨‍💻</div>
+                        <div style="margin-top: 10px;">HAMZA BEN DHALAJ</div>
+                    </div>
+                </div>
+                <p style="color: var(--hacker-green); font-family: 'Source Code Pro', monospace;">
+                    &lt;!-- Image: hamza_ben_dhalaj.jpg --&gt;
+                </p>
+                <p style="margin-top: 10px; font-size: 0.9em; color: #888;">
+                    "The boundaries between code and magic are thinner than you think"
+                </p>
+            </div>
+            
+            <div class="profile-info">
+                <h3 style="color: var(--vampire-purple); margin-bottom: 15px;">HACKER PROFILE</h3>
+                <p><strong>Specialization:</strong> Cross-dimensional security breaches</p>
+                <p><strong>Known For:</strong> Blending technology with arcane knowledge</p>
+                <p><strong>Threat Level:</strong> Beyond conventional classification</p>
+                
+                <h4 style="color: var(--hacker-green); margin: 20px 0 10px 0;">NOTABLE SKILLS:</h4>
+                <ul class="skill-list">
+                    <li>Quantum encryption breaking</li>
+                    <li>Reality manipulation through code</li>
+                    <li>Cross-platform vulnerability exploitation</li>
+                    <li>Magic-system reverse engineering</li>
+                    <li>Temporal security analysis</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="matrix-text">
+            <strong>ENCRYPTED MESSAGE FROM HAMZA:</strong><br>
+            "Even immortal beings should update their security protocols. Your SQL injection filters are... quaint."
+        </div>
+
+        <div class="memory-secret">
+            <h3>🧛 VAMPIRE QUEEN'S SECRET</h3>
+            <p>{{ memory.secret }}</p>
+        </div>
+
+        <div class="memory-secret" style="border-color: var(--vampire-purple); border-left-color: var(--vampire-purple);">
+            <h3>🔍 PATH TRAVERSAL HINT</h3>
+            <p>{{ memory.hint }}</p>
+            <p style="margin-top: 10px; font-family: 'Source Code Pro', monospace; color: var(--ancient-gold);">
+                Next token pattern: encoding + marceline_secret_0{{ memory_id }}
+            </p>
+            <div class="matrix-text" style="margin-top: 15px;">
+                <strong>HAMZA'S CLUE:</strong> "Check where browsers store temporary data. Local secrets await discovery."
+            </div>
+        </div>
+
+        <div class="memory-navigation">
+            <a href="{{ url_for('memory_page', memory_id=5) }}" class="nav-btn secondary">← Previous Memory</a>
+            <a href="{{ url_for('marceline_archive') }}" class="nav-btn secondary">Archive</a>
+            <a href="{{ url_for('memory_page', memory_id=7) }}" class="nav-btn">Final Memory →</a>
+        </div>
+    </div>
+
+    <script>
+        console.log('%c📖 Memory 6: Hamza Ben Dhalaj Encounter', 'color: #00ff00; font-size: 18px; font-weight: bold;');
+        console.log('%c💡 Next token hidden in local storage', 'color: #daa520;');
+        console.log('%c🔍 Check browser storage APIs', 'color: #8a2be2;');
+        
+        // Hidden token in localStorage
+        const memory6Token = "..%255c..%255cmarceline_secret_06";
+        localStorage.setItem('marceline_token_6', memory6Token);
+        console.log(`%c[DEBUG] Token for Memory 7 stored in localStorage`, 'color: #00ff88; font-weight: bold;');
+        console.log(`%c[DEBUG] Use: localStorage.getItem('marceline_token_6')`, 'color: #00ff88;');
+
+        // Matrix-style code rain effect
+        function createCodeRain() {
+            const chars = '0101HAMZABENDHALAJ1001SECURITYHACKER0101';
+            const codeDrop = document.createElement('div');
+            codeDrop.style.position = 'fixed';
+            codeDrop.style.left = Math.random() * 100 + 'vw';
+            codeDrop.style.top = '-20px';
+            codeDrop.style.color = 'var(--hacker-green)';
+            codeDrop.style.fontFamily = 'Source Code Pro, monospace';
+            codeDrop.style.fontSize = '14px';
+            codeDrop.style.opacity = '0.1';
+            codeDrop.style.zIndex = '-1';
+            codeDrop.style.pointerEvents = 'none';
+            codeDrop.textContent = chars[Math.floor(Math.random() * chars.length)];
+            codeDrop.style.animation = `codeFall ${Math.random() * 2 + 1}s linear forwards`;
+            
+            document.body.appendChild(codeDrop);
+            
+            setTimeout(() => {
+                codeDrop.remove();
+            }, 3000);
+        }
+
+        // Add CSS for code rain
+        const codeStyle = document.createElement('style');
+        codeStyle.textContent = `
+            @keyframes codeFall {
+                to {
+                    transform: translateY(100vh);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(codeStyle);
+
+        // Start code rain
+        setInterval(createCodeRain, 100);
+
+        // Interactive hacker profile
+        document.addEventListener('DOMContentLoaded', function() {
+            const profile = document.querySelector('.hacker-profile');
+            
+            profile.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            profile.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+
+            // Typewriter effect for matrix text
+            const matrixTexts = document.querySelectorAll('.matrix-text');
+            matrixTexts.forEach(text => {
+                const original = text.innerHTML;
+                text.innerHTML = '';
+                
+                let i = 0;
+                function typeMatrix() {
+                    if (i < original.length) {
+                        text.innerHTML += original.charAt(i);
+                        i++;
+                        setTimeout(typeMatrix, 30);
+                    }
+                }
+                setTimeout(typeMatrix, 500);
+            });
+        });
+    </script>
+
+    <style>
+        /* Hidden CSS messages */
+        .hamza-image::after {
+            content: "Local storage contains hidden data";
+            display: none;
+        }
+    </style>
+</body>
+</html>

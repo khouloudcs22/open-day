@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Access - Vampire Queen System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyber-gray: #1a1a2e;
+            --terminal-green: #00ff41;
+            --dark-blue: #0f3460;
+            --light-gray: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0f 0%, var(--cyber-gray) 50%, #0a0a0f 100%);
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--light-gray);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .basic-container {
+            max-width: 600px;
+            background: rgba(26, 26, 46, 0.9);
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .basic-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #333, #555, #333);
+        }
+
+        .access-denied-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+            opacity: 0.7;
+        }
+
+        .basic-title {
+            font-size: 2.5em;
+            color: #888;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .basic-message {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #aaa;
+        }
+
+        .security-notice {
+            background: rgba(51, 51, 51, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #555;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .security-notice h3 {
+            color: #888;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #555, #333);
+            color: #ccc;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #666, #444);
+            transform: translateY(-2px);
+        }
+
+        .hint-text {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(136, 136, 136, 0.1);
+            border-radius: 6px;
+            border: 1px solid #444;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        .floating-dots {
+            position: absolute;
+            font-size: 12px;
+            color: #333;
+            animation: floatDots 20s infinite linear;
+        }
+
+        @keyframes floatDots {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Dots -->
+    <div class="floating-dots" style="left: 10%; animation-delay: 0s;">·</div>
+    <div class="floating-dots" style="left: 20%; animation-delay: -2s;">·</div>
+    <div class="floating-dots" style="left: 30%; animation-delay: -4s;">·</div>
+    <div class="floating-dots" style="left: 40%; animation-delay: -6s;">·</div>
+    <div class="floating-dots" style="left: 50%; animation-delay: -8s;">·</div>
+    <div class="floating-dots" style="left: 60%; animation-delay: -10s;">·</div>
+    <div class="floating-dots" style="left: 70%; animation-delay: -12s;">·</div>
+    <div class="floating-dots" style="left: 80%; animation-delay: -14s;">·</div>
+
+    <div class="basic-container">
+        <div class="access-denied-icon">🚫</div>
+        
+        <h1 class="basic-title">BASIC ACCESS GRANTED</h1>
+        
+        <p class="basic-message">
+            Welcome to the Vampire Queen public interface. Your access level permits viewing of general system information only.
+        </p>
+
+        <div class="security-notice">
+            <h3>🔒 RESTRICTED ACCESS</h3>
+            <p>Administrative functions, historical archives, and classified data require elevated privileges.</p>
+            <p>Your current clearance level: <strong>BASIC USER</strong></p>
+        </div>
+
+        <p class="basic-message">
+            There is nothing of interest here for basic users. The system operates normally.
+        </p>
+
+        <div class="hint-text">
+            💡 Hint: Try different authentication methods for elevated access
+        </div>
+
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <script>
+        console.log('%c🔒 Basic Access Granted - Limited Privileges', 'color: #888; font-size: 16px;');
+        console.log('%c💡 Try SQL injection for admin access: \\' OR \\'1\\'=\\'1\\' -- ', 'color: #666;');
+        
+        // Add some basic interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.basic-container');
+            
+            container.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            container.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

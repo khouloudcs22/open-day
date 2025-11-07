@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARCELLINE'S SECRET ARCHIVE - ADMIN ACCESS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital@0;1&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood-crimson: #dc143c;
+            --vampire-purple: #8a2be2;
+            --night-blue: #0f1a2e;
+            --ancient-gold: #daa520;
+            --ghost-white: #f8f8ff;
+            --demon-green: #00ff88;
+            --cyber-cyan: #00f3ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(220, 20, 60, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(138, 43, 226, 0.2) 0%, transparent 50%),
+                linear-gradient(160deg, #0a0a12 0%, #1a0b2e 30%, #0f1a2e 70%);
+            font-family: 'Crimson Text', serif;
+            color: var(--ghost-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Archive Container */
+        .archive-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* Breach Header */
+        .breach-header {
+            text-align: center;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, 
+                rgba(220, 20, 60, 0.25), 
+                rgba(138, 43, 226, 0.25));
+            border-radius: 20px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--blood-crimson);
+            box-shadow: 0 0 50px rgba(220, 20, 60, 0.3);
+        }
+
+        .breach-header::before {
+            content: 'SECURITY BREACH';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-weight: bold;
+            color: rgba(220, 20, 60, 0.05);
+            z-index: 0;
+            white-space: nowrap;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .breach-title {
+            font-size: 4em;
+            color: var(--blood-crimson);
+            text-shadow: 0 0 30px rgba(220, 20, 60, 0.7);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+        }
+
+        .breach-subtitle {
+            font-size: 1.4em;
+            color: var(--ancient-gold);
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 20px rgba(218, 165, 32, 0.5);
+        }
+
+        /* SQL Injection Info */
+        .sqli-panel {
+            background: linear-gradient(135deg, 
+                rgba(10, 10, 18, 0.9) 0%, 
+                rgba(26, 11, 46, 0.9) 100%);
+            border: 3px solid var(--vampire-purple);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            position: relative;
+            box-shadow: 0 0 40px rgba(138, 43, 226, 0.3);
+        }
+
+        .sqli-panel::before {
+            content: 'SQL INJECTION DETECTED';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--vampire-purple), var(--blood-crimson));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .payload-info {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--blood-crimson);
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Memories Grid */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .memory-card {
+            background: linear-gradient(135deg, 
+                rgba(15, 26, 46, 0.8) 0%, 
+                rgba(26, 11, 46, 0.8) 100%);
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blood-crimson), var(--vampire-purple));
+        }
+
+        .memory-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 50px rgba(220, 20, 60, 0.3),
+                0 0 0 1px rgba(218, 165, 32, 0.5);
+            border-color: var(--ancient-gold);
+        }
+
+        .memory-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 3em;
+            color: rgba(218, 165, 32, 0.2);
+            font-weight: bold;
+            font-family: 'Cinzel', serif;
+        }
+
+        .memory-title {
+            font-size: 1.6em;
+            color: var(--blood-crimson);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.3);
+        }
+
+        .memory-era {
+            color: var(--ancient-gold);
+            font-style: italic;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--ancient-gold);
+            padding-left: 10px;
+        }
+
+        .memory-preview {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .access-btn {
+            background: linear-gradient(135deg, var(--blood-crimson), var(--vampire-purple));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        .access-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(220, 20, 60, 0.6);
+        }
+
+        .access-btn.locked {
+            background: #444;
+            cursor: not-allowed;
+            opacity: 0.6;
+            box-shadow: none;
+        }
+
+        /* Navigation */
+        .archive-nav {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(218, 165, 32, 0.3);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--vampire-purple), var(--ancient-gold));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.4);
+        }
+
+        /* Floating Elements */
+        .floating-symbol {
+            position: fixed;
+            font-size: 24px;
+            opacity: 0.1;
+            z-index: -1;
+            animation: floatSymbol 25s infinite linear;
+        }
+
+        @keyframes floatSymbol {
+            0% { transform: translateY(100vh) rotate(0deg) scale(1); }
+            50% { transform: translateY(50vh) rotate(180deg) scale(1.2); }
+            100% { transform: translateY(-100px) rotate(360deg) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Symbols -->
+    <div class="floating-symbol" style="left: 5%; animation-delay: 0s; color: var(--blood-crimson);">🧛</div>
+    <div class="floating-symbol" style="left: 15%; animation-delay: -5s; color: var(--vampire-purple);">🎸</div>
+    <div class="floating-symbol" style="left: 25%; animation-delay: -10s; color: var(--ancient-gold);">🦇</div>
+    <div class="floating-symbol" style="left: 35%; animation-delay: -15s; color: var(--demon-green);">⚰️</div>
+    <div class="floating-symbol" style="left: 45%; animation-delay: -20s; color: var(--blood-crimson);">🔒</div>
+
+    <div class="archive-container">
+        <!-- Breach Header -->
+        <div class="breach-header">
+            <h1 class="breach-title">MARCELLINE'S SECRET ARCHIVE</h1>
+            <p class="breach-subtitle">Security Breach - Administrative Access Granted</p>
+        </div>
+
+        <!-- SQL Injection Information -->
+        {% if sqli_data %}
+        <div class="sqli-panel">
+            <h3 style="color: var(--vampire-purple); margin-bottom: 20px; font-family: 'Cinzel', serif;">INTRUSION ANALYSIS</h3>
+            <div class="payload-info">
+                <strong>Payload Used:</strong> {{ sqli_data.payload }}<br>
+                <strong>Attack Type:</strong> {{ sqli_data.type }}<br>
+                <strong>Risk Level:</strong> <span style="color: var(--blood-crimson);">{{ sqli_data.risk }}</span><br>
+                <strong>Complexity:</strong> {{ sqli_data.complexity }}<br>
+                <strong>Description:</strong> {{ sqli_data.description }}
+            </div>
+            <p style="color: #ccc; line-height: 1.6;">The authentication system has been compromised using SQL injection techniques, granting access to Marceline's classified historical archives.</p>
+        </div>
+        {% endif %}
+
+        <!-- Achievements -->
+        {% if achievements %}
+        <div style="background: linear-gradient(135deg, rgba(10, 10, 18, 0.9), rgba(26, 11, 46, 0.9)); border: 3px solid var(--demon-green); padding: 25px; border-radius: 12px; margin: 30px 0; text-align: center;">
+            <h3 style="color: var(--demon-green); margin-bottom: 15px; font-family: 'Cinzel', serif;">ACHIEVEMENTS UNLOCKED</h3>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                {% for achievement in achievements %}
+                    <div style="background: rgba(0, 255, 136, 0.1); padding: 15px; border-radius: 8px; border-left: 4px solid var(--demon-green);">
+                        <div style="font-size: 2em;">{{ ACHIEVEMENTS[achievement].icon }}</div>
+                        <div style="color: var(--demon-green); font-weight: bold;">{{ ACHIEVEMENTS[achievement].name }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Memories Grid -->
+        <div class="memories-grid">
+            {% for memory_id, memory_data in history.items() %}
+            <div class="memory-card" onclick="accessMemory({{ memory_id }})">
+                <div class="memory-number">{{ "%02d"|format(memory_id) }}</div>
+                <h3 class="memory-title">{{ memory_data.title }}</h3>
+                <div class="memory-era">{{ memory_data.era }}</div>
+                <p class="memory-preview">{{ memory_data.content[:150] }}...</p>
+                <div style="margin-top: 20px;">
+                    {% if memory_id == 1 %}
+                    <a href="{{ url_for('memory_page', memory_id=memory_id) }}" class="access-btn">
+                        ACCESS MEMORY
+                    </a>
+                    {% else %}
+                    <span class="access-btn locked">
+                        PATH TRAVERSAL REQUIRED
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Instructions -->
+        <div style="text-align: center; margin-top: 50px; padding: 30px; background: rgba(0,0,0,0.4); border-radius: 12px; border: 1px solid rgba(218, 165, 32, 0.3);">
+            <h3 style="color: var(--ancient-gold); margin-bottom: 20px; font-family: 'Cinzel', serif;">PATH TRAVERSAL CHALLENGE</h3>
+            <p style="color: #ccc; line-height: 1.6; margin-bottom: 15px;">
+                Each memory beyond the first requires a specific path traversal token. These tokens are hidden throughout the application using various techniques.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                <div style="text-align: left;">
+                    <h4 style="color: var(--blood-crimson); margin-bottom: 10px;">🔍 Search Locations:</h4>
+                    <ul style="color: #ccc; list-style: none;">
+                        <li>• HTML Source Code</li>
+                        <li>• CSS Comments</li>
+                        <li>• JavaScript Console</li>
+                        <li>• Image Metadata</li>
+                        <li>• Network Requests</li>
+                    </ul>
+                </div>
+                <div style="text-align: left;">
+                    <h4 style="color: var(--vampire-purple); margin-bottom: 10px;">🎯 Token Pattern:</h4>
+                    <ul style="color: #ccc; list-style: none;">
+                        <li>• encoding + marceline_secret_XX</li>
+                        <li>• XX = previous page number</li>
+                        <li>• Various encoding methods</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="archive-nav">
+            <a href="/logout" class="nav-btn">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        function accessMemory(memoryId) {
+            if (memoryId === 1) {
+                window.location.href = `/memory/${memoryId}`;
+            } else {
+                alert(`Memory ${memoryId} requires path traversal authentication.\nComplete Memory ${memoryId - 1} first to find the token.`);
+            }
+        }
+
+        // Add hover effects
+        document.querySelectorAll('.memory-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Console messages
+        console.log('%c🧛 MARCELLINE SECRET ARCHIVE UNLOCKED', 'color: #dc143c; font-size: 24px; font-weight: bold;');
+        console.log('%c📖 1000 Years of Vampire History Available', 'color: #8a2be2; font-size: 16px;');
+        console.log('%c🔍 Path traversal tokens hidden throughout the application', 'color: #daa520; font-size: 14px;');
+        console.log('%c💡 Check HTML, CSS, JS, and network for hidden tokens', 'color: #00ff88; font-size: 14px;');
+
+        // Real-time updates
+        setInterval(() => {
+            const memories = document.querySelectorAll('.memory-card');
+            const unlocked = Array.from(memories).filter(card => !card.querySelector('.access-btn.locked')).length;
+            console.log(`%c📊 Progress: ${unlocked}/${memories.length} Memories Unlocked`, 'color: #00f3ff;');
+        }, 30000);
+    </script>
+</body>
+</html>
