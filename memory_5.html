@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FATHER'S DEMON LEGACY - Memory #5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital@0;1&family=Source+Code+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood-crimson: #dc143c;
+            --vampire-purple: #8a2be2;
+            --night-blue: #0f1a2e;
+            --ancient-gold: #daa520;
+            --ghost-white: #f8f8ff;
+            --demon-green: #00ff88;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: 
+                radial-gradient(ellipse at 30% 40%, rgba(138, 43, 226, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 60%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a12 0%, #1a0b2e 30%, #0f1a2e 70%);
+            font-family: 'Crimson Text', serif;
+            color: var(--ghost-white);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .memory-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 50px;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" opacity="0.03"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="400" height="400" filter="url(%23noise)"/></svg>'),
+                linear-gradient(135deg, #1a0b2e 0%, #0f1a2e 50%, #1a0b2e 100%);
+            border: 15px solid transparent;
+            border-image: 
+                linear-gradient(45deg, var(--demon-green), var(--vampire-purple), var(--blood-crimson)) 1;
+            box-shadow: 
+                0 0 60px rgba(0, 255, 136, 0.3),
+                inset 0 0 100px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .memory-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+            position: relative;
+        }
+
+        .memory-title {
+            font-size: 2.8em;
+            color: var(--demon-green);
+            text-shadow: 
+                0 0 20px rgba(0, 255, 136, 0.5),
+                0 0 40px rgba(0, 255, 136, 0.3);
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .memory-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--demon-green);
+            font-style: italic;
+        }
+
+        .memory-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4em;
+            color: rgba(0, 255, 136, 0.2);
+            font-weight: bold;
+            font-family: 'Cinzel', serif;
+        }
+
+        .memory-content {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            text-align: justify;
+        }
+
+        .memory-content p {
+            margin-bottom: 25px;
+            text-indent: 2em;
+        }
+
+        .memory-content p:first-child::first-letter {
+            font-size: 3em;
+            color: var(--demon-green);
+            float: left;
+            line-height: 0.8;
+            margin-right: 10px;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .nightosphere-info {
+            background: linear-gradient(135deg, rgba(15, 26, 46, 0.8), rgba(26, 11, 46, 0.8));
+            border: 2px solid var(--demon-green);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid var(--demon-green);
+        }
+
+        .nightosphere-info h3 {
+            color: var(--demon-green);
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .realm-features {
+            list-style: none;
+            color: #ccc;
+        }
+
+        .realm-features li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .realm-features li::before {
+            content: '🌀';
+            position: absolute;
+            left: 0;
+            color: var(--vampire-purple);
+        }
+
+        .memory-secret {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(138, 43, 226, 0.1));
+            border: 2px solid var(--vampire-purple);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid var(--vampire-purple);
+        }
+
+        .memory-secret h3 {
+            color: var(--vampire-purple);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .memory-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--demon-green), var(--vampire-purple));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 5px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(0, 255, 136, 0.6);
+        }
+
+        .nav-btn.secondary {
+            background: linear-gradient(135deg, var(--vampire-purple), var(--ancient-gold));
+        }
+
+        .traversal-success {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(138, 43, 226, 0.1));
+            border: 2px solid var(--demon-green);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .traversal-success h3 {
+            color: var(--demon-green);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .demon-heritage {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .demon-heritage h4 {
+            color: var(--demon-green);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid var(--vampire-purple);
+        }
+    </style>
+</head>
+<body>
+    <div class="memory-container">
+        {% if traversal_info %}
+        <div class="traversal-success">
+            <h3>✅ PATH TRAVERSAL SUCCESSFUL</h3>
+            <p>Access granted to Memory #5 - Father's Demon Legacy</p>
+            <p><strong>Next Hint:</strong> {{ traversal_info.next_hint }}</p>
+        </div>
+        {% endif %}
+
+        <div class="memory-header">
+            <div class="memory-number">05</div>
+            <h1 class="memory-title">{{ memory.title }}</h1>
+            <div class="memory-meta">
+                <span class="meta-item">{{ memory.era }}</span>
+                <span class="meta-item">{{ memory.mood }}</span>
+            </div>
+        </div>
+
+        <div class="memory-content">
+            {{ memory.content|safe }}
+        </div>
+
+        <div class="demon-heritage">
+            <h4>👹 HUNSON ABADEER - LORD OF THE NIGHTOSPHERE</h4>
+            <p>Ruler of a chaotic dimension, master of soul manipulation, and my biological father. He offered me everything except what I truly wanted: acceptance.</p>
+        </div>
+
+        <div class="nightosphere-info">
+            <h3>🌀 THE NIGHTOSPHERE REALM</h3>
+            <ul class="realm-features">
+                <li><strong>Dimensional Nature:</strong> A plane of existence built on chaos and emotion</li>
+                <li><strong>Time Flow:</strong> Time moves differently, moments can last centuries</li>
+                <li><strong>Inhabitants:</strong> Demons, lost souls, and reality-bending entities</li>
+                <li><strong>Power Source:</strong> Draws energy from negative emotions and chaos</li>
+                <li><strong>My Inheritance:</strong> The ability to open portals and command demons</li>
+            </ul>
+        </div>
+
+        <!-- Audio file with hidden token in metadata -->
+        <div class="audio-player">
+            <audio controls style="width: 100%;">
+                <source src="{{ url_for('static', filename='audio/memory_5.mp3') }}" type="audio/mpeg">
+                Your browser does not support audio
+            </audio>
+            <p style="text-align: center; margin-top: 10px; color: var(--ancient-gold); font-style: italic;">
+                "Father's Lament" - Recorded in the Nightosphere
+            </p>
+        </div>
+
+        <div class="memory-secret">
+            <h3>🧛 VAMPIRE QUEEN'S SECRET</h3>
+            <p>{{ memory.secret }}</p>
+        </div>
+
+        <div class="memory-secret" style="border-color: var(--blood-crimson); border-left-color: var(--blood-crimson);">
+            <h3>🔍 PATH TRAVERSAL HINT</h3>
+            <p>{{ memory.hint }}</p>
+            <p style="margin-top: 10px; font-family: 'Source Code Pro', monospace; color: var(--ancient-gold);">
+                Next token pattern: encoding + marceline_secret_0{{ memory_id }}
+            </p>
+            <div style="margin-top: 15px; padding: 10px; background: rgba(220, 20, 60, 0.1); border-radius: 5px;">
+                <strong>💡 Audio Metadata:</strong> Check audio file properties and ID3 tags
+            </div>
+        </div>
+
+        <div class="memory-navigation">
+            <a href="{{ url_for('memory_page', memory_id=4) }}" class="nav-btn secondary">← Previous Memory</a>
+            <a href="{{ url_for('marceline_archive') }}" class="nav-btn secondary">Archive</a>
+            <a href="{{ url_for('memory_page', memory_id=6) }}" class="nav-btn">Next Memory →</a>
+        </div>
+    </div>
+
+    <script>
+        console.log('%c📖 Memory 5: Father Demon Legacy', 'color: #00ff88; font-size: 18px; font-weight: bold;');
+        console.log('%c💡 Next token hidden in audio metadata', 'color: #daa520;');
+        console.log('%c🔍 Check audio file properties and ID3 tags', 'color: #dc143c;');
+        
+        // Hidden token in JavaScript
+        const memory5Token = "%2e%2e%2f%2e%2e%2fmarceline_secret_05";
+        console.log(`%c[DEBUG] Token for Memory 6: ${memory5Token}`, 'color: #00ff88; font-weight: bold; background: #000; padding: 5px;');
+
+        // Interactive realm features
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.realm-features li');
+            
+            features.forEach((feature, index) => {
+                feature.style.opacity = '0';
+                feature.style.transform = 'translateX(-20px)';
+                
+                setTimeout(() => {
+                    feature.style.transition = 'all 0.5s ease';
+                    feature.style.opacity = '1';
+                    feature.style.transform = 'translateX(0)';
+                }, index * 200);
+
+                feature.addEventListener('mouseenter', function() {
+                    this.style.background = 'rgba(0, 255, 136, 0.1)';
+                    this.style.transform = 'translateX(10px)';
+                    this.style.borderLeft = '3px solid var(--demon-green)';
+                });
+                
+                feature.addEventListener('mouseleave', function() {
+                    this.style.background = 'transparent';
+                    this.style.transform = 'translateX(0)';
+                    this.style.borderLeft = 'none';
+                });
+            });
+
+            // Portal effect
+            function createPortalEffect() {
+                const portal = document.createElement('div');
+                portal.style.position = 'fixed';
+                portal.style.left = Math.random() * 100 + 'vw';
+                portal.style.top = Math.random() * 100 + 'vh';
+                portal.style.width = '20px';
+                portal.style.height = '20px';
+                portal.style.background = 'radial-gradient(circle, var(--demon-green), transparent)';
+                portal.style.borderRadius = '50%';
+                portal.style.opacity = '0.1';
+                portal.style.zIndex = '-1';
+                portal.style.pointerEvents = 'none';
+                portal.style.animation = `portalPulse ${Math.random() * 3 + 2}s infinite`;
+                
+                document.body.appendChild(portal);
+                
+                setTimeout(() => {
+                    portal.remove();
+                }, 5000);
+            }
+
+            // Add CSS for portal animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes portalPulse {
+                    0%, 100% { 
+                        transform: scale(1); 
+                        opacity: 0.1;
+                    }
+                    50% { 
+                        transform: scale(2); 
+                        opacity: 0.05;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Create portal effects
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createPortalEffect, i * 800);
+            }
+
+            // Audio player interaction
+            const audioPlayer = document.querySelector('audio');
+            if (audioPlayer) {
+                audioPlayer.addEventListener('play', function() {
+                    console.log('%c🎵 Playing: "Father\\'s Lament" - Recorded in Nightosphere', 'color: #8a2be2;');
+                });
+            }
+        });
+    </script>
+
+    <style>
+        /* Hidden CSS messages */
+        .audio-player::after {
+            content: "Audio files contain metadata with secrets";
+            display: none;
+        }
+    </style>
+</body>
+</html>
